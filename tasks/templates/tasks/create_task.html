@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Task | TaskFlow</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #333;
+        }
+
+        .navbar {
+            background: #1e293b;
+            padding: 20px 40px;
+            color: white;
+        }
+
+        .navbar h2 {
+            color: #38bdf8;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .form-card h1 {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: #334155;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #2563eb;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .create-btn {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .create-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>TaskFlow</h2>
+    </div>
+
+    <div class="container">
+
+        <div class="form-card">
+
+            <h1>Create New Task</h1>
+
+            <p class="subtitle">
+                Add a task to the project: <strong>{{ project.name }}</strong>
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label>Task Title</label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Enter task title"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Description</label>
+
+                    <textarea
+                        name="description"
+                        placeholder="Describe your task..."
+                    ></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Priority</label>
+
+                    <select name="priority">
+
+                        <option value="Low">Low</option>
+
+                        <option value="Medium" selected>Medium</option>
+
+                        <option value="High">High</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Assign To</label>
+
+                    <select name="assigned_to">
+
+                        <option value="">Unassigned</option>
+
+                        {% for user in users %}
+
+                            <option value="{{ user.id }}">
+                                {{ user.username }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Due Date</label>
+
+                    <input type="date" name="due_date">
+
+                </div>
+
+                <button type="submit" class="create-btn">
+                    Create Task
+                </button>
+
+            </form>
+
+            <a href="{% url 'project_detail' project.id %}" class="back-link">
+                ← Back to Project
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

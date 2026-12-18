@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Project Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #1e293b;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 9px 17px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 600px;
+            line-height: 1.7;
+            color: #e0e7ff;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .primary-btn {
+            background: white;
+            color: #2563eb;
+        }
+
+        .primary-btn:hover {
+            background: #e0e7ff;
+        }
+
+        .secondary-btn {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .features {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .features-subtitle {
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            color: #2563eb;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #1e293b;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">TaskFlow</div>
+
+        <div class="nav-links">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+
+                <span style="color: white;">
+                    Hello, {{ user.username }}!
+                </span>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+
+                <a href="{% url 'register' %}">Register</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <section class="hero">
+
+        <h1>Welcome to TaskFlow</h1>
+
+        <p>
+            Manage your projects, organize your tasks,
+            track progress, and achieve your goals —
+            all in one place.
+        </p>
+
+        <div class="hero-buttons">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}" class="btn primary-btn">
+                    Go to Dashboard
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'register' %}" class="btn primary-btn">
+                    Get Started
+                </a>
+
+                <a href="{% url 'login' %}" class="btn secondary-btn">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <h2>Everything You Need to Stay Organized</h2>
+
+        <p class="features-subtitle">
+            Simple tools to help you manage your work efficiently.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h3>Project Management</h3>
+                <p>
+                    Create and manage multiple projects
+                    in one organized workspace.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Task Tracking</h3>
+                <p>
+                    Create tasks, assign responsibilities,
+                    and track their status.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Progress Monitoring</h3>
+                <p>
+                    Monitor completed tasks and
+                    track your project progress.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 TaskFlow. All rights reserved.
+    </footer>
+
+</body>
+</html>

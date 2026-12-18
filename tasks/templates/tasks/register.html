@@ -1,0 +1,175 @@
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Register | TaskFlow</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f7fc;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .register-card {
+        background: white;
+        width: 100%;
+        max-width: 450px;
+        padding: 40px 35px;
+        border-radius: 14px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+        text-align: center;
+        color: #2563eb;
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #1e293b;
+        margin-bottom: 10px;
+        font-size: 24px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 30px;
+        line-height: 1.5;
+    }
+
+    form p {
+        margin-bottom: 17px;
+    }
+
+    form label {
+        display: block;
+        font-weight: bold;
+        color: #334155;
+        margin-bottom: 8px;
+    }
+
+    form input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        font-size: 15px;
+    }
+
+    form input:focus {
+        outline: none;
+        border-color: #2563eb;
+    }
+
+    form ul {
+        color: #64748b;
+        font-size: 12px;
+        padding-left: 20px;
+        margin-top: 7px;
+    }
+
+    .register-btn {
+        width: 100%;
+        padding: 13px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .register-btn:hover {
+        background: #1d4ed8;
+    }
+
+    .login-text {
+        text-align: center;
+        margin-top: 25px;
+        color: #64748b;
+    }
+
+    a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+        .register-card {
+            padding: 30px 22px;
+        }
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<div class="register-card">
+
+    <div class="logo">TaskFlow</div>
+
+    <h1>Create Your Account</h1>
+
+    <p class="subtitle">
+        Join TaskFlow and start organizing your projects.
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="register-btn">
+            Create Account
+        </button>
+
+    </form>
+
+    <p class="login-text">
+        Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+
+    <a href="{% url 'home' %}" class="back-link">
+        ← Back to Home
+    </a>
+
+</div>
+```
+
+\</body>
+\</html>
